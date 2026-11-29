@@ -14,6 +14,7 @@ option B)
 
 html {
     scrollbar-gutter: stable;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -196,39 +197,6 @@ p {
     margin-left: .5rem;
 }
 
-#desktop_menu {
-    position: absolute;
-    right: 1rem;
-    bottom: .75rem;
-    display: flex;
-    align-items: center;
-    width: fit-content;
-    gap: 1.25vw;
-    margin: 0;
-}
-
-#desktop_menu a {
-    color: #124d47;
-    text-decoration: none;
-    cursor: pointer;
-    transition: color 0.25s ease;
-}
-
-#desktop_menu a:link,
-#desktop_menu a:visited {
-    color: #124d47;
-}
-
-#desktop_menu a:hover {
-    color: #654078;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-#desktop_menu a:active {
-    color: #80cbc4;
-}
-
 #hamburger {
     border: 1px solid rgba(18, 77, 71, 0.35);
     background: rgba(255, 255, 255, 0.18);
@@ -252,7 +220,7 @@ p {
     background-color: #124d47;
 }
 
-#mobile_menu {
+#site_menu {
     position: absolute;
     top: 100%;
     right: 0;
@@ -946,8 +914,7 @@ p {
     margin: 0;
 }
 
-.card_details dt,
-.card_details dd {
+.card_details dt, .card_details dd {
     padding: 0.85rem 0;
     border-top: 1px solid rgba(4, 48, 46, 0.2);
 }
@@ -965,6 +932,12 @@ p {
     margin: 0;
     padding-left: 1rem;
     line-height: 1.5;
+}
+
+.is_placeholder .card_question,
+.is_placeholder .card_back,
+.is_placeholder .flip_button {
+    display: none !important;
 }
 
 /* key findings */
@@ -1146,6 +1119,130 @@ p {
 
 .on_light h3 {
     color: #196961;
+}
+
+/* about me */
+
+.about_note {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 4;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.1em;
+    min-height: 44px;
+    padding: 0 1rem;
+    align-items: center;
+    font: 0.85rem 'Electrolize', sans-serif;
+    color: #c4fff9;
+    background: #04302e;
+    border: 1px solid #4fd1c5;
+    border-radius: 4px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+}
+
+.about_mark {
+    font-size: 1.5em;
+    line-height: 1;
+    color: #4fd1c5;
+}
+
+/* the only hover change: a quick wiggle (keyboard focus gets it too) */
+.about_note:hover,
+.about_note:focus-visible {
+    animation: note_wiggle 0.5s ease-in-out;
+}
+
+/* two-tone ring so the focus outline shows on both dark and light sections */
+.about_note:focus-visible {
+    outline: 2px solid #c4fff9;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #04302e;
+}
+
+@keyframes note_wiggle {
+    0%, 100% { rotate: 0deg; }
+    20%      { rotate: -4deg; }
+    40%      { rotate: 4deg; }
+    60%      { rotate: -3deg; }
+    80%      { rotate: 2deg; }
+}
+
+.about_card {
+    /* undo the browser's default centered popover position */
+    inset: auto;
+    left: 1rem;
+    bottom: 4.5rem;          /* sits just above the note */
+    margin: 0;
+    width: min(26rem, calc(100vw - 2rem));
+    max-height: 70vh;
+    max-height: min(70dvh, 34rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    padding: 1.25rem 1.5rem;
+    background: #c1b9c2;
+    color: #04302e;
+    border: 0;
+    border-left: 6px solid #04302e;     /* report-sidebar edge */
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.about_card:popover-open {
+    animation: note_in 0.3s ease-out;
+    transform-origin: bottom left;
+}
+
+@keyframes note_in {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+}
+
+.about_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #04302e;
+}
+
+.about_head h2 {
+    margin: 0;
+    font: 0.75rem 'Electrolize', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #196961;
+}
+
+.about_head h2::before {
+    content: "*\00a0" / "";
+}
+
+.about_body p {
+    margin: 0 0 1rem;
+    line-height: 1.6;
+}
+
+.about_body p:last-child {
+    margin-bottom: 0;
+}
+
+.about_card :focus-visible {
+    outline: 2px solid #04302e;
+    outline-offset: 2px;
+}
+
+/* browsers too old for popovers: hide the note rather than show the text loose on the page */
+@supports not selector(:popover-open) {
+    .about_note,
+    .about_card {
+        display: none;
+    }
 }
 
 /* contact */
@@ -1412,16 +1509,13 @@ body:has(.resume_dialog[open]) {
 
 /* mobile + tablet styles */
 @media (max-width: 989px) {
-    #desktop_menu {
-        display: none;
-    }
     .menus {
         margin-left: auto;
     }
     h1 {
         font-size: min(2.5rem, 5vw);
     }
-    #mobile_menu {
+    #site_menu {
         margin-top: .5rem;
     }
     .menu_item {
@@ -1591,20 +1685,49 @@ body:has(.resume_dialog[open]) {
 
 /* desktop styles */
 @media (min-width: 990px) {
-    #mobile_menu, #hamburger {
-        display: none;
-    }
     .hero_columns {
         flex-direction: row;
     }
     #constellation {
         max-width: 45%;
     }
+    #hamburger {
+        display: none;
+    }
+    #site_menu {
+        top: auto;
+        right: 1rem;
+        bottom: .75rem;
+        width: fit-content;
+        max-width: none;
+        display: flex;
+        align-items: center;
+        gap: 1.25vw;
+        margin: 0;
+        max-height: none;
+        opacity: 1;
+        overflow: visible;
+        background: transparent;
+        transition: none;
+    }
+    #site_menu .menu_item {
+        color: #124d47;
+        text-decoration: none;
+        transition: color 0.25s ease;
+    }
+    #site_menu .menu_item:hover {
+        color: #654078;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+    #site_menu .menu_item:active {
+        color: #80cbc4;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .card_inner,
-    #mobile_menu { 
+    #site_menu { 
         transition: none;
     }
     .specular {
@@ -1621,5 +1744,8 @@ body:has(.resume_dialog[open]) {
     }
     .constellation.drawn .star:not(.star_start) {
         scale: 1;
+    }
+    html {
+        scroll-behavior: auto;
     }
 }

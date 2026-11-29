@@ -1,18 +1,34 @@
 let hamb = document.getElementById('hamburger');
-let menu = document.getElementById('mobile_menu');
+let menu = document.getElementById('site_menu');
 let isOpen = false;
-menu.inert = true;
+const desktopQuery = window.matchMedia('(min-width: 990px)');
+
+const tabButtons = document.querySelectorAll('.tab_button');
+
+function syncMenu() {
+    if (desktopQuery.matches) {
+        isOpen = false;
+        menu.inert = false;
+        menu.style.maxHeight = '';
+        menu.style.opacity = '';
+        hamb.setAttribute('aria-expanded', 'false');
+        hamb.setAttribute('aria-label', 'Open menu');
+    } else {
+        menu.inert = !isOpen;
+    }
+}
+desktopQuery.addEventListener('change', syncMenu);
+syncMenu();
 
 hamb.addEventListener('click', showHide);
 
-let links = document.querySelectorAll('#mobile_menu .menu_item'); 
-links.forEach(link => { 
-    link.addEventListener('click', function(){ 
-        showHide(); 
-    })
-})
+document.querySelectorAll('#site_menu .menu_item').forEach(link => {
+    link.addEventListener('click', () => {
+        if (!desktopQuery.matches) showHide();
+    });
+});
 
-function showHide(){
+function showHide() {
     isOpen = !isOpen;
     menu.style.maxHeight = isOpen ? '100vh' : '0px';
     menu.style.opacity = isOpen ? '1' : '0';
@@ -20,8 +36,6 @@ function showHide(){
     hamb.setAttribute('aria-expanded', isOpen);
     hamb.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
 }
-
-const tabButtons = document.querySelectorAll('.tab_button');
 
 function selectTab(selected) {
     tabButtons.forEach(btn => {
