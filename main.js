@@ -165,3 +165,100 @@ constellation.addEventListener('click', () => {
     constellation.classList.add('drawn');
     constellation.setAttribute('aria-label', 'Cassiopeia constellation chart');
 });
+
+// lightbox: same idea as the whale demo 
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox_img');
+let lightboxTrigger = null;
+
+document.querySelectorAll('.lightbox_trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+        const thumb = trigger.querySelector('img');
+        lightboxImg.setAttribute('src', trigger.dataset.full);   // large version from data-full
+        lightboxImg.setAttribute('alt', thumb.alt);
+        lightboxTrigger = trigger;
+        lightbox.showModal();
+    });
+});
+
+// close with animation (all close features use this, same pattern as closeResume)
+function closeLightbox() {
+    if (!lightbox.open || lightbox.classList.contains('is_closing')) return;
+    if (reduceMotion.matches) {
+        lightbox.close();
+        return;
+    }
+    lightbox.classList.add('is_closing');
+    const finish = () => {
+        clearTimeout(fallback);
+        lightbox.removeEventListener('animationend', onEnd);
+        lightbox.classList.remove('is_closing');
+        lightbox.close();
+    };
+    // the image's animation bubbles up to the dialog, so check which one finished
+    const onEnd = e => {
+        if (e.animationName === 'lightbox_out') finish();
+    };
+    // safety net for animation
+    const fallback = setTimeout(finish, 400);
+    lightbox.addEventListener('animationend', onEnd);
+}
+
+// clicking anywhere (image, backdrop, or close button) hides it
+lightbox.addEventListener('click', closeLightbox);
+
+// Esc key: play the closing animation instead of vanishing instantly
+lightbox.addEventListener('cancel', e => {
+    e.preventDefault();
+    closeLightbox();
+});
+
+// return focus to the thumbnail that opened it
+lightbox.addEventListener('close', () => {
+    if (lightboxTrigger) lightboxTrigger.focus();
+});
+
+// soft skills radar: hover, focus, or tap a label to show how I've used that skill
+const radarLabels = document.querySelectorAll('.radar_label');
+let activeLabel = null;
+
+function showTip(label) {
+    if (activeLabel === label) return;
+    hideTip();
+    activeLabel = label;
+    label.classList.add('is_active');
+    document.getElementById(label.getAttribute('aria-describedby')).classList.add('is_shown');
+}
+
+function hideTip() {
+    if (!activeLabel) return;
+    activeLabel.classList.remove('is_active');
+    document.getElementById(activeLabel.getAttribute('aria-describedby')).classList.remove('is_shown');
+    activeLabel = null;
+}
+
+// keeps the popup open while the pointer moves between a label and its popup (so it can be read and hovered)
+function leaving(e) {
+    const to = e.relatedTarget;
+    if (!to || !(to.closest('.radar_label.is_active') || to.closest('.radar_tip.is_shown'))) hideTip();
+}
+
+radarLabels.forEach(label => {
+    label.addEventListener('mouseenter', () => showTip(label));
+    label.addEventListener('focus', () => showTip(label));
+    label.addEventListener('click', () => showTip(label));   // touch screens, and Safari, which doesn't focus buttons on tap
+    label.addEventListener('mouseleave', leaving);
+    label.addEventListener('blur', () => {
+        if (!label.matches(':hover') && !document.querySelector('.radar_tip.is_shown:hover')) hideTip();
+    });
+});
+
+document.querySelectorAll('.radar_tip').forEach(tip => tip.addEventListener('mouseleave', leaving));
+
+// Esc or a tap anywhere else closes it
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') hideTip();
+});
+document.addEventListener('click', e => {
+    if (!e.target.closest('.radar_label, .radar_tip')) hideTip();
+});

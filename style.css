@@ -1,15 +1,3 @@
-/* PALETTE
-option A)
-#406f78
-#654078
-#784940
-#537840
-option B)
-#097A72
-#39097a
-#7a0911
-#4a7a09 */
-
 /* this keeps the scrollbar from moving when resume pops up */
 
 html {
@@ -382,6 +370,55 @@ p {
     50%      { scale: 1.35; }
 }
 
+/* shooting-star hint: a bright head with a faint tail traces Cassiopeia, then rests, until the chart is clicked */
+
+.hint_tail,
+.hint_head {
+    fill: none;
+    stroke-linecap: round;
+    opacity: 0;          /* hidden unless the chart is armed and not yet drawn */
+}
+
+.hint_tail {
+    stroke: #c4fff9;
+    stroke-width: 1.5;
+    /* one short dash, with a gap longer than the path so only one dash is ever visible */
+    stroke-dasharray: 0.18 2;
+}
+
+.hint_head {
+    stroke: #e8f6f4;
+    stroke-width: 3;
+    stroke-dasharray: 0.03 2;
+    filter: drop-shadow(0 0 3px rgba(196, 255, 249, 0.9)) drop-shadow(0 0 6px rgba(220, 92, 255, 0.5));
+}
+
+.constellation.armed:not(.drawn) .hint_tail {
+    animation: hint_tail 5s ease-in-out 1.5s infinite;
+}
+
+.constellation.armed:not(.drawn) .hint_head {
+    animation: hint_head 5s ease-in-out 1.5s infinite;
+}
+
+/* travel takes the first 40% of each cycle; the rest is a pause so it reads as an occasional streak, not a loop */
+@keyframes hint_tail {
+    0%   { stroke-dashoffset: 0.18;  opacity: 0; }
+    6%   { opacity: 0.45; }
+    34%  { opacity: 0.45; }
+    40%  { stroke-dashoffset: -1;    opacity: 0; }
+    100% { stroke-dashoffset: -1;    opacity: 0; }
+}
+
+/* the head's offset is 0.15 less than the tail's, so it always sits at the front of the tail */
+@keyframes hint_head {
+    0%   { stroke-dashoffset: 0.03;  opacity: 0; }
+    6%   { opacity: 1; }
+    34%  { opacity: 1; }
+    40%  { stroke-dashoffset: -1.15; opacity: 0; }
+    100% { stroke-dashoffset: -1.15; opacity: 0; }
+}
+
 #value_prop {
     background: rgba(193,185,194,.5);
     color: #c4fff9;
@@ -584,6 +621,75 @@ p {
     text-align: center;
     text-wrap: balance;
     color: #4fd1c5;
+}
+
+/* radar labels are buttons, so they work with keyboard and touch */
+.radar_label {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 3px;
+    cursor: help;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.radar_label:hover,
+.radar_label.is_active {
+    color: #c4fff9;
+    text-shadow: 0 0 6px rgba(196, 255, 249, 0.6);
+}
+
+.radar_label:focus-visible {
+    outline: 2px solid #c4fff9;
+    outline-offset: 3px;
+}
+
+/* skill popups: centred over the chart, so they never run off the edge */
+.radar_tip {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    z-index: 3;
+    width: 60%;
+    box-sizing: border-box;
+    padding: 0.85rem 1rem;
+    background: #c1b9c2;
+    border-left: 4px solid #04302e;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    scale: 0.96;
+    pointer-events: none;
+    transition: opacity 0.2s ease, scale 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.radar_tip.is_shown {
+    opacity: 1;
+    visibility: visible;
+    scale: 1;
+    pointer-events: auto;
+    transition: opacity 0.2s ease, scale 0.2s ease, visibility 0s;
+}
+
+.radar_tip p {
+    margin: 0;
+    font: 0.8rem/1.5 'Electrolize', sans-serif;
+    color: #04302e;
+}
+
+.radar_tip .tip_head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(4, 48, 46, 0.3);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #196961;
 }
 
 /* rings and spokes behind the radar plot */
@@ -932,12 +1038,6 @@ p {
     margin: 0;
     padding-left: 1rem;
     line-height: 1.5;
-}
-
-.is_placeholder .card_question,
-.is_placeholder .card_back,
-.is_placeholder .flip_button {
-    display: none !important;
 }
 
 /* key findings */
@@ -1493,17 +1593,121 @@ body:has(.resume_dialog[open]) {
     outline-offset: 2px;
 }
 
-/* placeholders, can be removed when all features added to site */
+/* lightbox */
 
-.radar_caption:empty,
-.type_chip:empty,
-.card_year:empty,
-.card_title:empty,
-.tool_chips:empty,
-.findings:empty,
-.card_links:empty {
-    display: none;
+.lightbox_trigger {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
 }
+
+.lightbox_trigger img {
+    transition: scale 0.3s ease;
+}
+
+.lightbox_trigger:hover img,
+.lightbox_trigger:focus-visible img {
+    scale: 1.05;
+}
+
+/* card_preview clips overflow, so draw the focus ring inside the edge */
+.project_card .lightbox_trigger:focus-visible {
+    outline: 3px solid #04302e;
+    outline-offset: -3px;
+}
+
+.lightbox {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-out;
+}
+
+.lightbox[open] {
+    display: grid;
+    place-items: center;
+}
+
+.lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.88);
+}
+
+body:has(.lightbox[open]) {
+    overflow: hidden;
+}
+
+.lightbox_img {
+    max-width: 92vw;
+    max-height: 88vh;
+    max-height: 88dvh;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox_close {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    color: #c4fff9;
+    border-color: #c4fff9;
+}
+
+.lightbox_close:hover {
+    background: rgba(196, 255, 249, 0.15);
+}
+
+.lightbox :focus-visible {
+    outline: 2px solid #c4fff9;
+    outline-offset: 2px;
+}
+
+/* lightbox animation: rises and grows in, sinks and fades out (same timing as the resume) */
+
+.lightbox[open] .lightbox_img {
+    animation: lightbox_in 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox[open] .lightbox_close {
+    animation: resume_backdrop_in 0.4s ease;
+}
+
+.lightbox[open]::backdrop {
+    animation: resume_backdrop_in 0.4s ease;
+}
+
+/* closing: main.js adds .is_closing, waits for this to finish, then closes the dialog */
+.lightbox[open].is_closing .lightbox_img {
+    animation: lightbox_out 0.25s ease-in forwards;
+}
+
+.lightbox[open].is_closing .lightbox_close {
+    animation: resume_backdrop_out 0.25s ease-in forwards;
+}
+
+.lightbox[open].is_closing::backdrop {
+    animation: resume_backdrop_out 0.25s ease-in forwards;
+}
+
+@keyframes lightbox_in {
+    from { opacity: 0; transform: translateY(40px) scale(0.92); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes lightbox_out {
+    to { opacity: 0; transform: translateY(40px) scale(0.92); }
+}
+
 
 /* media queries */
 
@@ -1661,6 +1865,13 @@ body:has(.resume_dialog[open]) {
         width: 100%;
         min-height: 48px;
     }
+    .radar_tip {
+        width: 88%;
+        padding: 0.65rem 0.75rem;
+    }
+    .radar_tip p {
+        font-size: 0.72rem;
+    }
 }
 
 /* tablet only styles */
@@ -1747,5 +1958,29 @@ body:has(.resume_dialog[open]) {
     }
     html {
         scroll-behavior: auto;
+    }
+    .lightbox_img,
+    .lightbox_close,
+    .lightbox::backdrop {
+        animation: none !important;
+    }
+    .lightbox_trigger img {
+        transition: none;
+    }
+        .constellation .hint_head {
+        animation: none !important;
+        opacity: 0;
+    }
+    .constellation .hint_tail {
+        animation: none !important;
+    }
+    .constellation.armed:not(.drawn) .hint_tail {
+        opacity: 0.35;
+        stroke-dasharray: 0.01 0.03;
+        stroke-dashoffset: 0;
+    }
+    .radar_tip,
+    .radar_tip.is_shown {
+        transition: none;
     }
 }

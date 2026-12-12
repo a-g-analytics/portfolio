@@ -10,14 +10,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Electrolize&family=Monoton&display=swap" rel="stylesheet">
 </head>
 <body>
-    <section class = "background" id="background">
+    <div class="background" id="background">
         <div class="stars_container">
-            <img src="Images/stars.webp" aria-label="starry sky" id="stars">
+            <img src="Images/stars.webp" alt="starry sky" id="stars">
         </div>
-    </section>
+    </div>
     <header class="header">
         <div id="logozone">
-            <img id="logo" src="Images/logo.webp" aria-label="logo - geometric leaves">
+            <img id="logo" src="Images/logo.webp" alt="A.G. Analytics logo">
         </div>
         <h1>A.G. Analytics</h1>
         <div class="menus">
@@ -40,10 +40,13 @@
             <h3 id="tagline">You already have a universe of data. I can help you connect the dots.</h3> 
             <div class="hero_columns">
                 <p id="value_prop">I bring practical perspective from a background grounded in business operations and client management. I approach business data with curiosity, looking beyond the obvious to find insights that raise questions you haven't asked yet.</p>
-                <button type="button" id="constellation" class="constellation" aria-label="Cassiopeia constellation chart.">
+                <button type="button" id="constellation" class="constellation" aria-label="Draw the Cassiopeia constellation">
                     <svg class="constellation_lines" viewBox="0 0 327 226" aria-hidden="true" focusable="false">
                         <path class="chart_axes" d="M8 18 V202 H315" pathLength="1"/>
                         <path class="cassiopeia_line" d="M31 32 L86 103 L149 98 L190 171 L254 114" pathLength="1"/>
+                        <!-- shooting-star hint: traces the path until the chart is clicked -->
+                        <path class="hint_tail" d="M31 32 L86 103 L149 98 L190 171 L254 114" pathLength="1"/>
+                        <path class="hint_head" d="M31 32 L86 103 L149 98 L190 171 L254 114" pathLength="1"/>
                     </svg>
                     <span class="star star_start" style="--x: 9.48%; --y: 14.16%;" aria-hidden="true"></span>
                     <span class="star" style="--x: 26.30%; --y: 45.58%; --delay: 1.05s;" aria-hidden="true"></span>
@@ -53,8 +56,8 @@
                 </button>
             </div>
             <div class="cta">
-                <button class="button" id="github_link">See My Work</button>
-                <button class="button" id="email_contact">Contact Me</button>
+                <button class="button" id="github_link" type="button">See My Work</button>
+                <button class="button" id="email_contact" type="button">Contact Me</button>
                 <button class="button" id="resume_popup" type="button" data-resume-open aria-haspopup="dialog" aria-controls="resume_dialog">See My Experience</button>
             </div>
         </section>
@@ -74,51 +77,51 @@
 
                 <div class="skill_tab" id="tools" role="tabpanel" aria-labelledby="tab-tools">
                     <div class="excel">
-                        <img src="Images/excel.webp" class="tool_logo" aria-label="Microsoft Excel Logo">
+                        <img src="Images/excel.webp" class="tool_logo" alt="Microsoft Excel Logo">
                         Microsoft Excel
                     </div>
                     <div class="word">
-                        <img src="Images/word.webp" class="tool_logo" aria-label="Microsoft Word Logo">
+                        <img src="Images/word.webp" class="tool_logo" alt="Microsoft Word Logo">
                         Microsoft Word
                     </div>
                     <div class="ppt">
-                        <img src="Images/ppt.webp" class="tool_logo" aria-label="Microsoft Powerpoint Logo">
+                        <img src="Images/ppt.webp" class="tool_logo" alt="Microsoft Powerpoint Logo">
                         Microsoft Powerpoint
                     </div>
                     <div class="access">
-                        <img src="Images/access.webp" class="tool_logo" aria-label="Microsoft Access Logo">
+                        <img src="Images/access.webp" class="tool_logo" alt="Microsoft Access Logo">
                         Microsoft Access
                     </div>
                     <div class="sql">
-                        <img src="Images/sql.webp" class="tool_logo" aria-label="SQL Logo">
+                        <img src="Images/sql.webp" class="tool_logo" alt="SQL Logo">
                         SQL
                     </div>
                     <div class="python">
-                        <img src="Images/python.webp" class="tool_logo" aria-label="Python Logo">
+                        <img src="Images/python.webp" class="tool_logo" alt="Python Logo">
                         Python
                     </div>
                     <div class="r">
-                        <img src="Images/r.webp" class="tool_logo r_fix" aria-label="R Logo">
+                        <img src="Images/r.webp" class="tool_logo r_fix" alt="R Logo">
                         R
                     </div>
                     <div class="powerq">
-                        <img src="Images/powerq.webp" class="tool_logo" aria-label="Power Query Logo">
+                        <img src="Images/powerq.webp" class="tool_logo" alt="Power Query Logo">
                         Power Query
                     </div>
                     <div class="html">
-                        <img src="Images/html.webp" class="tool_logo" aria-label="HTML Logo">
+                        <img src="Images/html.webp" class="tool_logo" alt="HTML Logo">
                         HTML
                     </div>
                     <div class="css">
-                        <img src="Images/css.webp" class="tool_logo" aria-label="CSS Logo">
+                        <img src="Images/css.webp" class="tool_logo" alt="CSS Logo">
                         CSS
                     </div>
                     <div class="jvsc">
-                        <img src="Images/jscript.webp" class="tool_logo" aria-label="JavaScript Logo">
+                        <img src="Images/jscript.webp" class="tool_logo" alt="JavaScript Logo">
                         JavaScript
                     </div>
                     <div class="tableau">
-                        <img src="Images/tableau.webp" class="tool_logo" aria-label="Tableau Logo">
+                        <img src="Images/tableau.webp" class="tool_logo" alt="Tableau Logo">
                         Tableau
                     </div>
                 </div>
@@ -154,42 +157,78 @@
             </div>
             <div class="content_container soft">
                 <figure class="radar_frame">
-                    <div class="radar_plot" id="radar_plot" aria-hidden="true" style="--v1: 90; --v2: 85; --v3: 85; --v4: 95; --v5: 90; --v6: 80;">
-                        <div class="radar_grid"></div>
-                        <div class="radar_fill"></div>
-                        <div class="radar_line"></div>
-                        <span class="star radar_star" style="--x: var(--x1); --y: var(--y1);"></span><span class="star radar_star" style="--x: var(--x2); --y: var(--y2);"></span>
-                        <span class="star radar_star" style="--x: var(--x3); --y: var(--y3);"></span>
-                        <span class="star radar_star" style="--x: var(--x4); --y: var(--y4);"></span>
-                        <span class="star radar_star" style="--x: var(--x5); --y: var(--y5);"></span>
-                        <span class="star radar_star" style="--x: var(--x6); --y: var(--y6);"></span>
-                        <span class="radar_label" style="--a: 0deg;">Communication</span>
-                        <span class="radar_label" style="--a: 60deg;">Critical Thinking</span>
-                        <span class="radar_label" style="--a: 120deg;">Problem-Solving</span>
-                        <span class="radar_label" style="--a: 180deg;">Adaptability</span>
-                        <span class="radar_label" style="--a: 240deg;">Curiosity</span>
-                        <span class="radar_label" style="--a: 300deg;">Teamwork</span>
+                    <div class="radar_plot" id="radar_plot" style="--v1: 90; --v2: 85; --v3: 85; --v4: 95; --v5: 90; --v6: 80;">
+                        <div class="radar_grid" aria-hidden="true"></div>
+                        <div class="radar_fill" aria-hidden="true"></div>
+                        <div class="radar_line" aria-hidden="true"></div>
+                        <span class="star radar_star" style="--x: var(--x1); --y: var(--y1);" aria-hidden="true"></span>
+                        <span class="star radar_star" style="--x: var(--x2); --y: var(--y2);" aria-hidden="true"></span>
+                        <span class="star radar_star" style="--x: var(--x3); --y: var(--y3);" aria-hidden="true"></span>
+                        <span class="star radar_star" style="--x: var(--x4); --y: var(--y4);" aria-hidden="true"></span>
+                        <span class="star radar_star" style="--x: var(--x5); --y: var(--y5);" aria-hidden="true"></span>
+                        <span class="star radar_star" style="--x: var(--x6); --y: var(--y6);" aria-hidden="true"></span>
+
+                        <button class="radar_label" type="button" style="--a: 0deg;" aria-describedby="tip_comm">Communication</button>
+                        <button class="radar_label" type="button" style="--a: 60deg;" aria-describedby="tip_crit">Critical Thinking</button>
+                        <button class="radar_label" type="button" style="--a: 120deg;" aria-describedby="tip_prob">Problem-Solving</button>
+                        <button class="radar_label" type="button" style="--a: 180deg;" aria-describedby="tip_adapt">Adaptability</button>
+                        <button class="radar_label" type="button" style="--a: 240deg;" aria-describedby="tip_cur">Curiosity</button>
+                        <button class="radar_label" type="button" style="--a: 300deg;" aria-describedby="tip_team">Teamwork</button>
+
+                        <div class="radar_tip" id="tip_comm" role="tooltip">
+                            <p class="tip_head"><span>Communication</span><span>90 / 100</span></p>
+                            <p>I translate technical processes for people who don't work with them every day. At an accounting firm, I met with clients to explain tax requirements in plain language: what documents we needed, and why. At the SPCA, I wrote a procedure guide that helped teams handle 36% more calls each month.</p>
+                        </div>
+                        <div class="radar_tip" id="tip_crit" role="tooltip">
+                            <p class="tip_head"><span>Critical Thinking</span><span>85 / 100</span></p>
+                            <p>I look past the obvious number to ask what it's hiding. During a regional audit, I found over $60,000 in duplicate purchase orders, which led to monthly PO audits company-wide. When a CRM couldn't show how long files sat in each stage, I rebuilt their timelines by hand so we could see where work actually stalled.</p>
+                        </div>
+                        <div class="radar_tip" id="tip_prob" role="tooltip">
+                            <p class="tip_head"><span>Problem-Solving</span><span>85 / 100</span></p>
+                            <p>I make sure I understand what's actually going wrong before choosing a fix. My analysis of 302 tax files showed that files needing 8+ client follow-ups took 90.8 days to collect documents, compared with 1.6 days for files with none, so the fix belonged at intake. I also built a priority model that nearly doubled off-season output, from 1.3 to 2.5 files per week.</p>
+                        </div>
+                        <div class="radar_tip" id="tip_adapt" role="tooltip">
+                            <p class="tip_head"><span>Adaptability</span><span>95 / 100</span></p>
+                            <p>I've moved from hairstyling to administration to operations to data, and each change built on the one before. I covered reception for seven months at a restoration company while keeping up my own file and payroll work. At an accounting firm, daily client volume swung from 5 to 50, so I built priority systems that could change with it.</p>
+                        </div>
+                        <div class="radar_tip" id="tip_cur" role="tooltip">
+                            <p class="tip_head"><span>Curiosity</span><span>90 / 100</span></p>
+                            <p>Much of my best work started as a question nobody had asked yet. I wanted to know where tax season time actually went, so I built a snapshot table that recorded every open file's status over time, which the firm's CRM didn't track. Outside work, I turn everyday things into datasets, like the nine months of grocery receipts behind one of my projects.</p>
+                        </div>
+                        <div class="radar_tip" id="tip_team" role="tooltip">
+                            <p class="tip_head"><span>Teamwork</span><span>80 / 100</span></p>
+                            <p>I do my best work as a self-directed contributor who follows through until the job is done, and I bring that same consistency to every team I'm on. As project lead on a four-person database project, I set up a task tracker and weekly check-ins so everyone could see who was waiting on what, and work could be reassigned before anyone fell behind.</p>
+                        </div>
                     </div>
-                    <div class="radar_text_aria-label visually_hidden">
-                        <ul>
-                            <li>Communication: 90 out of 100</li>
-                            <li>Critical thinking: 85 out of 100</li>
-                            <li>Problem-solving: 85 out of 100</li>
-                            <li>Adaptability: 95 out of 100</li>
-                            <li>Curiosity: 90 out of 100</li>
-                            <li>Teamwork: 80 out of 100</li>
-                        </ul>
-                    </div>
+                    <figcaption class="radar_caption">Hover over or tap a skill to see how I've used it.</figcaption>
                 </figure>
             </div>
         </section>
         <section class="education" id="education">
             <div class="education_layout">
                 <header class="section_head">
-                    <h2>Education</h2>
+                    <h2>Education &amp; Experience</h2>
                 </header>
 
                 <div class="education_list">
+                    <h3 class="edu_group">Experience</h3>
+                    <ul class="edu_rows">
+                        <li class="edu_row">
+                            <span class="edu_name">Operations Manager</span>
+                            <span class="edu_provider">Harding Financial</span>
+                            <span class="edu_year">2026</span>
+                        </li>
+                        <li class="edu_row">
+                            <span class="edu_name">File Manager</span>
+                            <span class="edu_provider">First Onsite Property Restoration</span>
+                            <span class="edu_year">2024&ndash;2025</span>
+                        </li>
+                        <li class="edu_row">
+                            <span class="edu_name">Communications Officer &amp; Administrative Assistant</span>
+                            <span class="edu_provider">Nova Scotia SPCA</span>
+                            <span class="edu_year">2023&ndash;2024</span>
+                        </li>
+                    </ul>
                     <h3 class="edu_group">Program</h3>
                     <ul class="edu_rows">
                         <li class="edu_row">
@@ -229,7 +268,7 @@
             <dl class="glance_list">
                 <div class="glance_item">
                     <dt class="glance_label">Projects</dt>
-                    <dd class="glance_number">1</dd>
+                    <dd class="glance_number">4</dd>
                 </div>
                 <div class="glance_item">
                     <dt class="glance_label">Tools</dt>
@@ -256,15 +295,17 @@
                         <!-- front of card -->
                         <div class="card_face card_front">
                             <div class="card_preview">
-                                <img src="Images/cns_preview.webp" alt="Community Kept Network infographic">
-                            </div>
+    <button class="lightbox_trigger" type="button" data-full="Images/cns_full.webp" aria-label="Enlarge Community Kept Network infographic" aria-haspopup="dialog" aria-controls="lightbox">
+        <img src="Images/cns_preview.webp" alt="Community Kept Network infographic">
+    </button>
+</div>
                             <p class="card_label">
                                 <span>Project 01</span>
                                 <span class="card_year">2026</span>
                                 <span class="type_chip">Business Research</span>
                             </p>
                             <h3 class="card_title">Building a Community-Owned Kelp Industry in Nova Scotia</h3>
-                            <p class="card_question"><strong>Question: </strong>How can Nova Scotia turn its existing marine resources and coastal expertise into sustainable, community-owned employment opportunities?</p>
+                            <p class="card_question"><strong>Question:</strong> How can Nova Scotia turn its existing marine resources and coastal expertise into sustainable, community-owned employment opportunities?</p>
                             <ul class="tool_chips">
                                 <li>Research & Analysis</li>
                                 <li>Data Synthesis</li>
@@ -309,22 +350,26 @@
                     </div>
                 </article>
                 <!-- Project 2 -->
-                <article class="project_card is_placeholder">
+                <article class="project_card">
                     <div class="card_inner">
                         <!-- front of card -->
                         <div class="card_face card_front">
                             <div class="card_preview">
-                                <!-- put desired preview image here -->
-                                UNDER CONSTRUCTION
+                                <button class="lightbox_trigger" type="button" data-full="Images/prog_full.webp" aria-label="Enlarge grocery analysis program output" aria-haspopup="dialog" aria-controls="lightbox">
+                                    <img src="Images/prog_preview.webp" alt="Terminal output from the grocery analysis program showing spending by category">
+                                </button>
                             </div>
                             <p class="card_label">
-                                <span class="card_year"><!-- year project was created here --></span>
-                                <span class="type_chip"><!-- what type of project was it? dashboard? report? --></span>
+                                <span>Project 02</span>
+                                <span class="card_year">2026</span>
+                                <span class="type_chip">Python Program</span>
                             </p>
-                            <h3 class="card_title"><!-- pick a title for the project, phrase it as a problem solved --></h3>
-                            <p class="card_question"><strong>Question:</strong> <!-- one sentence about the actual business problem --></p>
+                            <h3 class="card_title">Turning Grocery Receipts into Spending Insights</h3>
+                            <p class="card_question"><strong>Question:</strong> How can raw grocery receipt data be turned into a simple tool that shows where household food spending actually goes?</p>
                             <ul class="tool_chips">
-                                <!-- what tools were used? list 2-3 here -->
+                                <li>Python</li>
+                                <li>CSV Processing</li>
+                                <li>Data Validation</li>
                             </ul>
                             <button class="flip_button" type="button">Details</button>
                         </div>
@@ -333,39 +378,47 @@
                             <h4 class="back_heading" tabindex="-1">Project details</h4>
                             <dl class="card_details">
                                 <dt>Data</dt>
-                                <dd><!-- what data source was used? why? --></dd>
+                                <dd>An 18-column grocery receipt CSV with date, store, item, category, quantity, weight and after-tax price for each purchase. The program checks every file before using it. It confirms there is a header row, that records exist below it, and that every row has the same number of columns. It also converts M/D/YYYY dates to YYYY-MM-DD so date ranges filter correctly.</dd>
                                 <dt>My role</dt>
-                                <dd><!-- what did I actually do with it? --></dd>
+                                <dd>Solo developer; this was submitted as my final project for Logic and Programming. Planned the program in pseudocode first, then built it as two Python files: a main program for navigation and a module with the search, analysis and export functions. Wrote the input validation and error handling for every user prompt and file operation.</dd>
+                                <dt>Approach</dt>
+                                <dd>Built a menu-driven command-line tool around three features. Search filters by item, category or date range and shows a formatted results table with totals. Analysis summarizes spending patterns. Export saves search results to a new CSV. Shared helper functions handle matching, results display and top-10 ranking, so the same logic isn't written more than once.</dd>
                             </dl>
                             <p class="findings_heading">Key findings</p>
                             <ul class="findings">
-                                <!-- pick 3 findings / decisions/ impacts supported by the project, list form -->
+                                <li>Half of all dairy spending came from just two items, eggs and old cheddar, so targeting those two would save more than cutting dairy across the board. For eggs, pack size mattered most. The usual 12-pack worked out to about $0.90 per egg, compared with about $0.48 for the 18-pack and $0.34 for the Costco 30-pack.</li>
+                                <li>Tracking the same items over time shows steady price increases. Old cheddar rose from $9.99 to $10.99 between March and July (about 10%), and bread flour went from $6.99 to $7.49 in May (about 7%). Timing mattered as much as price: 2% milk at the same store swung between $4.57 and $2.93, and since July it has almost always been bought at the lower price.</li>
+                                <li>The most frequent purchases and the biggest expenses are mostly different items. Green onions were bought almost every trip but cost little overall. Cranberry Cocktail was the only item near the top of both the frequency and spending rankings, which makes it the clearest habit-driven cost outside dairy.</li>
                             </ul>
                             <ul class="card_links">
-                                <!-- put any links here (IE original dataset, github, specific project, tableau dashboard) -->
+                                <li><a href="https://github.com/a-g-analytics/prog_1700_final" target="_blank" rel="noopener noreferrer">
+        GitHub Repository &amp; Sample Data</a></li>
                             </ul>
                             <button class="flip_button" type="button">Back</button>
                         </div>
                     </div>
                 </article>
                 <!-- Project 3 -->
-                <article class="project_card is_placeholder">
+                <article class="project_card">
                     <div class="card_inner">
                         <!-- front of card -->
                         <div class="card_face card_front">
                             <div class="card_preview">
-                                <!-- put desired preview image here -->
-                                UNDER CONSTRUCTION
+                <button class="lightbox_trigger" type="button" data-full="Images/riipen_full.webp" aria-label="Enlarge onboarding landing page wireframe" aria-haspopup="dialog" aria-controls="lightbox">
+                    <img src="Images/riipen_preview.webp" alt="Wireframe of a redesigned landing page for Riipen Labs project">
+                </button>
                             </div>
                             <p class="card_label">
                                 <span>Project 03</span>
-                                <span class="card_year"><!-- year project was created here --></span>
-                                <span class="type_chip"><!-- what type of project was it? dashboard? report? --></span>
+                                <span class="card_year">2026</span>
+                                <span class="type_chip">UX Research</span>
                             </p>
-                            <h3 class="card_title"><!-- pick a title for the project, phrase it as a problem solved --></h3>
-                            <p class="card_question"><strong>Question:</strong> <!-- one sentence about the actual business problem --></p>
+                            <h3 class="card_title">Redesigning First-Time Onboarding for Remote Rehearsal Software</h3>
+                            <p class="card_question"><strong>Question:</strong> How can a rehearsal platform serving directors, cast members, and solo actors help each one understand, navigate, and see its value on their very first visit?</p>
                             <ul class="tool_chips">
-                                <!-- what tools were used? list 2-3 here -->
+                                <li>UX Research</li>
+                                <li>Competitive Analysis</li>
+                                <li>Figma</li>
                             </ul>
                             <button class="flip_button" type="button">Details</button>
                         </div>
@@ -373,40 +426,52 @@
                         <div class="card_face card_back">
                             <h4 class="back_heading" tabindex="-1">Project details</h4>
                             <dl class="card_details">
+                                <dt>Client</dt>
+                                <dd>An early-stage software company whose web platform lets actors learn lines and directors give feedback on their own schedules. Completed through Riipen Labs. Client details are kept confidential.</dd>
                                 <dt>Data</dt>
-                                <dd><!-- what data source was used? why? --></dd>
+                                <dd>Three weeks of hands-on testing of the live platform using client-supplied scripts and roles, a review of three competing platforms, and published UX research from Nielsen Norman Group, Baymard Institute, WCAG, and peer-reviewed onboarding studies.</dd>
                                 <dt>My role</dt>
-                                <dd><!-- what did I actually do with it? --></dd>
+                                <dd>Operations &amp; Technical Lead. Walked through the first-time experience as each user type, logged issues by category and estimated effort to fix, assessed what an early-stage team could realistically implement, and designed a low-fidelity Figma wireframe of the proposed landing page.</dd>
+                                <dt>Approach</dt>
+                                <dd>Mapped each user type's goals and journey, rated every finding by effort as well as impact, and organized the recommendations into a quick-win, medium-term, and long-term roadmap, with usability testing proposed to validate the redesign.</dd>
                             </dl>
                             <p class="findings_heading">Key findings</p>
                             <ul class="findings">
-                                <!-- pick 3 findings / decisions/ impacts supported by the project, list form -->
-                            </ul>
-                            <ul class="card_links">
-                                <!-- put any links here (IE original dataset, github, specific project, tableau dashboard) -->
+                                <li>
+                                    The product's value was described, not demonstrated. The homepage led with brand voice rather than a clear purpose, asked for signup and payment before explaining the platform, and spread essential information across several pages. Directors, who decide whether a whole cast adopts the tool, were pitched on helping actors rather than on saving their own rehearsal hours.
+                                </li>
+                                <li>
+                                    Several of the most visible problems needed no development: an unclear headline, imagery that showed a stage instead of the software, and three different names for the same type of user. Rating each issue by effort as well as impact separated copy fixes the team could make right away from changes that needed developer time.
+                                </li>
+                                <li>
+                                    Testing as each user type surfaced issues a single walkthrough would miss, including a dead-end loop in the solo actor setup and an undisclosed AI-powered script scanning step, which I flagged as a trust and legal risk. Success measures were defined up front: comprehension, task completion, navigation errors, and user confidence.
+                                </li>
                             </ul>
                             <button class="flip_button" type="button">Back</button>
                         </div>
                     </div>
                 </article>
                 <!-- Project 4 -->
-                <article class="project_card is_placeholder">
+                <article class="project_card">
                     <div class="card_inner">
                         <!-- front of card -->
                         <div class="card_face card_front">
                             <div class="card_preview">
-                                <!-- put desired preview image here -->
-                                UNDER CONSTRUCTION
+                                <button class="lightbox_trigger" type="button" data-full="Images/dbas_full.webp" aria-label="Enlarge patient intake database entity relationship diagram" aria-haspopup="dialog" aria-controls="lightbox">
+                                    <img src="Images/dbas_preview.webp" alt="Entity relationship diagram of a nine-table patient intake database">
+                                </button>
                             </div>
                             <p class="card_label">
                                 <span>Project 04</span>
-                                <span class="card_year"><!-- year project was created here --></span>
-                                <span class="type_chip"><!-- what type of project was it? dashboard? report? --></span>
+                                <span class="card_year">2026</span>
+                                <span class="type_chip">Database Design</span>
                             </p>
-                            <h3 class="card_title"><!-- pick a title for the project, phrase it as a problem solved --></h3>
-                            <p class="card_question"><strong>Question:</strong> <!-- one sentence about the actual business problem --></p>
+                            <h3 class="card_title">Turning a Paper Intake Form into a Reliable Patient Database</h3>
+                            <p class="card_question"><strong>Question:</strong> How can a clinic's paper intake form become a relational database that keeps patient records accurate, connected, and easy to maintain?</p>
                             <ul class="tool_chips">
-                                <!-- what tools were used? list 2-3 here -->
+                                <li>SQL Server</li>
+                                <li>Microsoft Access</li>
+                                <li>Data Modeling</li>
                             </ul>
                             <button class="flip_button" type="button">Details</button>
                         </div>
@@ -415,16 +480,29 @@
                             <h4 class="back_heading" tabindex="-1">Project details</h4>
                             <dl class="card_details">
                                 <dt>Data</dt>
-                                <dd><!-- what data source was used? why? --></dd>
+                                <dd>A patient intake form, chosen from eight team-submitted options, covering patient details, addresses, phone numbers, family contacts, employment, children, referrals, and insurance. Fictional patient records were written specifically to test edge cases and constraint behaviour.</dd>
                                 <dt>My role</dt>
-                                <dd><!-- what did I actually do with it? --></dd>
+                                <dd>Project Lead &amp; Script Lead in a team of four. Built a task tracker and ran weekly check-ins, reassigning work when needed to keep 55 tasks on schedule. Wrote a reusable SQL template for the team's table scripts, combined all scripts into the master script and resolved errors, and drafted the testing scripts.</dd>
+                                <dt>Approach</dt>
+                                <dd>Broke the form into nine tables normalized to 3NF, with a central patient table linked to related records through foreign keys and cascading updates and deletes. Connected the SQL Server database to Microsoft Access through ODBC for data entry forms, a query, a report, and a dashboard.</dd>
                             </dl>
                             <p class="findings_heading">Key findings</p>
                             <ul class="findings">
-                                <!-- pick 3 findings / decisions/ impacts supported by the project, list form -->
+                                <li>
+                                    A shared script template gave four contributors a consistent structure and naming convention, so nine separately written table scripts merged into one master script with minimal rework. The scripting received high praise from our instructor.
+                                </li>
+                                <li>
+                                    Testing was built to break the database as well as confirm it worked. Deliberately invalid inserts confirmed that foreign key, NOT NULL, and length constraints rejected bad data, and a cascade-delete test confirmed that removing a patient cleared their linked records without touching anyone else's.
+                                </li>
+                                <li>
+                                    Edge-case records (leap-year birthdays, twins, apostrophes and accented characters, and patients with multiple addresses or only required fields) reflected real intake data. Testing also showed the default intake date only applies when the field is left out entirely, not when it's submitted blank, which is a detail the data entry form has to handle.
+                                </li>
                             </ul>
                             <ul class="card_links">
-                                <!-- put any links here (IE original dataset, github, specific project, tableau dashboard) -->
+                                <li>
+                                    <a href="https://github.com/a-g-analytics/patient-intake-database" target="_blank" rel="noopener noreferrer">
+                    GitHub Repository</a>
+                                </li>
                             </ul>
                             <button class="flip_button" type="button">Back</button>
                         </div>
@@ -434,17 +512,19 @@
         </section>
         <div class ="aurora_container">
             <div class="aurora_shader">
-                <img src="Images/aurora_base.webp" aria-label="aurora over trees" id="aurora">
+                <img src="Images/aurora_base.webp" alt="aurora over trees" id="aurora">
                 <div class="shader_layer specular"></div>
             </div>
         </div>
-        <section class="contact" id="contact">
-            <div class="contact_layout">
-                <header class="section_head on_light">
-                    <h2>Get In Touch</h2>
-                    <h3>Every great insight starts with a great conversation. Let's get in touch.</h3>
-                </header>
+    </main>
+    <footer class="contact" id="contact">
+        <div class="contact_layout">
+            <div class="section_head on_light">
+                <h2>Get In Touch</h2>
+                <h3>Every great insight starts with a great conversation. Let's get in touch.</h3>
+            </div>
 
+            <nav aria-label="Secondary">
                 <ul class="contact_links">
                     <li>
                         <a class="contact_row" href="mailto:anna.g.analytics@outlook.com">
@@ -454,17 +534,17 @@
                         </a>
                     </li>
                     <li>
-                        <a class="contact_row" href="https://www.linkedin.com/in/anas-gilb/" target="_blank" rel="noopener">
+                        <a class="contact_row" href="https://www.linkedin.com/in/anas-gilb/" target="_blank" rel="noopener noreferrer">
+                            <span class="row_label">LinkedIn</span>
                             <span class="row_value">View profile</span>
-                            <span class="row_value">https://www.linkedin.com/in/anas-gilb/</span>
                             <span class="row_icon" aria-hidden="true">&#8599;</span>
                             <span class="visually_hidden">(opens in a new tab)</span>
                         </a>
                     </li>
                     <li>
-                            <a class="contact_row" href="https://github.com/a-g-analytics" target="_blank" rel="noopener noreferrer">
+                        <a class="contact_row" href="https://github.com/a-g-analytics" target="_blank" rel="noopener noreferrer">
+                            <span class="row_label">GitHub</span>
                             <span class="row_value">View repositories</span>
-                            <span class="row_value">https://github.com/a-g-analytics</span>
                             <span class="row_icon" aria-hidden="true">&#8599;</span>
                             <span class="visually_hidden">(opens in a new tab)</span>
                         </a>
@@ -477,13 +557,13 @@
                         </button>
                     </li>
                 </ul>
-            </div>
-            <div class="credits">
-                Aurora Image: <a href="https://unsplash.com/photos/silhouette-of-trees-near-aurora-borealis-at-night-62V7ntlKgL8">Silhouette of Trees near Aurora Borealis at Night</a>
-                Shader: <a href="https://robbowen.digital/wrote-about/css-blend-mode-shaders/">Holograms, Light-Leaks, and CSS Shaders</a>
-            </div>
-        </section>
-    </main>
+            </nav>
+        </div>
+        <div class="credits">
+            Aurora Image: <a href="https://unsplash.com/photos/silhouette-of-trees-near-aurora-borealis-at-night-62V7ntlKgL8" target="_blank" rel="noopener noreferrer">Silhouette of Trees near Aurora Borealis at Night</a>
+            Shader: <a href="https://robbowen.digital/wrote-about/css-blend-mode-shaders/" target="_blank" rel="noopener noreferrer">Holograms, Light-Leaks, and CSS Shaders</a>
+        </div>
+    </footer>
 <button class="about_note" type="button" popovertarget="about_card">
     <span class="about_mark" aria-hidden="true">*</span>A note about me
 </button>
@@ -507,7 +587,7 @@
             </div>
             <div class="resume_preview">
                 <object class="resume_embed" data="Files/resume.pdf" type="application/pdf" aria-label="Resume preview">
-                    <img class="resume_embed" src="Images/resume_page1.webp" aria-label="First page of my resume">
+                    <img class="resume_embed" src="Images/resume_page1.webp" alt="First page of my resume">
                 </object>
             </div>
             <div class="dialog_actions">
@@ -517,5 +597,10 @@
             </div>
         </div>
     </dialog>
+    <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+        <button class="dialog_close lightbox_close" type="button" aria-label="Close image">&times;</button>
+        <img class="lightbox_img" id="lightbox_img" src="Images/cns_full.webp" alt="preview of challenge nova scotia infographic">
+    </dialog>
 <script src="main.js"></script>    
 </body>
+</html>
